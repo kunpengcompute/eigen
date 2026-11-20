@@ -1,18 +1,22 @@
 # Quick Start
 
-<!-- md-trans-meta sourceCommit=1da8a7b972c205a5fed78be3f7f99a013fefddb8 translatedAt=2026-10-16T10:34:06.997Z pushedAt=2026-10-23T07:27:10.633Z -->
+<!-- md-trans-meta sourceCommit=58f37e744ee3a2dfd40c53899cc362b2f35c9881 translatedAt=2026-11-18T08:34:03.999Z pushedAt=2026-11-18T11:12:32.358Z -->
 
-This document describes how to quickly enable and verify the Eigen TensorContraction KGemm optimization.
+This document describes how to quickly enable and verify the Eigen TensorContraction KGemm optimization, covering environment requirements, patch acquisition and application, enablement example, and performance comparison verification. It is intended for developers who use Eigen for matrix computation development on the AArch64 platform.
 
 ## Environment Requirements
 
-- An AArch64 Linux system with an Armv8-A NEON processor.
-- GCC or Clang with C++11 support.
-- Eigen 3.4.0, 5.0.0, or the confirmed compatible 5.0.1 version.
+| Category | Requirement |
+| --- | --- |
+| OS | Linux AArch64 |
+| Processor | An AArch64 processor supporting Armv8-A NEON |
+| Compiler | GCC 12 or Clang 17, supporting C++11; other versions supporting AArch64 NEON are also acceptable |
+| Build tools | Git, CMake, and a build environment supporting C++11 |
+| Eigen version | Eigen 3.4.0, 5.0.0, or the verified-compatible 5.0.1 |
 
 ## Enabling AArch64 Optimization
 
-### Obtaining and Applying the Patch to Eigen Source Code
+**Obtaining and Applying the Patch to Eigen Source Code**
 
 The steps to obtain and apply the patch are as follows.
 
@@ -79,7 +83,7 @@ When KGemm does not meet the dispatch conditions, it automatically falls back to
 
 Run the NEON and KGemm builds with the same input, thread count, number of repetitions, and CPU pinning conditions. First confirm that the computation results are identical, then compare GFLOPS or elapsed time.
 
-## FAQs
+## More Features
 
 For installation, macro definitions, and fallback conditions, see [Installation Guide](installation_guide.md) and [API Reference](api_reference.md).
 

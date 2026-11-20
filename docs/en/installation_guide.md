@@ -1,6 +1,6 @@
 # Installation Guide
 
-<!-- md-trans-meta sourceCommit=305ad8a068f8e45c210f8b00c49cc552d20fed82 translatedAt=2026-10-16T10:34:03.422Z pushedAt=2026-10-23T07:25:43.667Z -->
+<!-- md-trans-meta sourceCommit=a14eadcf5c79eaf3cdf4c0e17fedacc1146535cb translatedAt=2026-11-18T08:34:03.999Z pushedAt=2026-11-18T11:12:32.358Z -->
 
 This document describes how to apply the TensorContraction KGemm optimization patches to Eigen 3.4.0, 5.0.0, and compatible versions.
 
@@ -71,20 +71,32 @@ g++ -O3 -DNDEBUG -march=armv8-a -DEIGEN_USE_THREADS \
 
 ## FAQs
 
-**Question**: What should I do if the patch cannot be applied?
+### What should I do if the patch cannot be applied?
 
-**Answer**: First confirm that the current source code matches the Eigen version indicated by the patch, and use `git apply --check` to locate conflicts. The Eigen 5.0.0 patch has been verified to apply directly to the official 5.0.1 tag.
+**Question**
+What should I do if the patch cannot be applied?
 
-**Question**: Why does KGemm not take effect after the macro is defined?
+**Answer**
+First confirm that the current source code matches the Eigen version indicated by the patch, and use `git apply --check` to locate conflicts. The Eigen 5.0.0 patch has been verified to apply directly to the official 5.0.1 tag.
 
-**Answer**: KGemm applies only to TensorContraction with AArch64 NEON, FP32, and non-transposed layout, and is subject to a minimum dimension threshold. Other combinations automatically fall back to the open-source Eigen path.
+### Why does KGemm not take effect after the macro is defined?
 
-**Question**: How do I enable multithreading?
+**Question**
+Why does KGemm not take effect after the macro is defined?
 
-**Answer**: Define `EIGEN_USE_THREADS`, use `Eigen::ThreadPoolDevice` to execute the contraction, and add `-pthread` when linking.
+**Answer**
+KGemm applies only to TensorContraction with AArch64 NEON, FP32, and non-transposed layout, and is subject to a minimum dimension threshold. Other combinations automatically fall back to the open-source Eigen path.
+
+### How do I enable multithreading?
+
+**Question**
+How do I enable multithreading?
+
+**Answer**
+Define `EIGEN_USE_THREADS`, use `Eigen::ThreadPoolDevice` to execute the contraction, and add `-pthread` when linking.
 
 ## Change History
 
 | Version | Date | Description |
-| ---- | ---- | -- |
+| --- | --- | --- |
 | 01 | 2026-09-30 | This is the first official release. |

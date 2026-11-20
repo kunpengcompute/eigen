@@ -1,6 +1,8 @@
 # Eigen TensorContraction KGemm
 
-<!-- md-trans-meta sourceCommit=d1c8516166e05249bddb3f196ba803e043e8d82c translatedAt=2026-10-16T10:34:03.939Z pushedAt=2026-10-23T07:05:16.912Z -->
+<!-- md-trans-meta sourceCommit=a14eadcf5c79eaf3cdf4c0e17fedacc1146535cb translatedAt=2026-11-18T08:34:03.939Z pushedAt=2026-11-18T11:05:16.912Z -->
+
+This document describes the KGemm optimization patch for Eigen TensorContraction on the AArch64 architecture, covering patch acquisition, application, compilation verification, and the steps to enable KGemm. It is intended for developers who want to improve FP32 matrix multiplication performance on AArch64.
 
 [简体中文](./README.md)|English
 
@@ -21,7 +23,7 @@ The complete directory structure of the project is as follows.
 ```text
 eigen/
 ├── docs/                           # Documentation directory
-│   ├── LICENSE                     # Documentation license (MPL-2.0)
+│   ├── LICENSE                     # Documentation license (CC-BY 4.0)
 │   ├── en/                         # English documentation
 │   │   ├── api_reference.md        # API reference
 │   │   ├── installation_guide.md   # Installation guide
@@ -67,6 +69,7 @@ This repository only optimizes the performance of a specific FP32 matrix multipl
 ## License
 
 This project is licensed under the same license (MPL-2.0) as the main Eigen code. For details, see [LICENSE](LICENSE). Individual upstream files in the patches may still be subject to the compatible licenses listed in the Eigen release package.
+The documentation of this project is licensed under CC-BY 4.0. For details, see [LICENSE](docs/LICENSE).
 
 ## Contributing Guidelines
 
