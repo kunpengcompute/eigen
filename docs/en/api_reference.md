@@ -1,6 +1,6 @@
 # API Reference
 
-<!-- md-trans-meta sourceCommit=d1c8516166e05249bddb3f196ba803e043e8d82c translatedAt=2026-10-16T10:34:03.999Z pushedAt=2026-10-23T07:12:32.358Z -->
+<!-- md-trans-meta sourceCommit=eff7277dc5bd703e9c21283470d386d351fcc201 translatedAt=2026-11-18T08:34:03.999Z pushedAt=2026-11-18T11:12:32.358Z -->
 
 ## Interface Description
 
@@ -78,10 +78,10 @@ output.device(device) = lhs.contract(rhs, dims);
 |Condition|Requirement|
 |--|--|
 |Architecture|AArch64 with NEON enabled by the compiler|
-|Scalar type|Both input and output are `float`|
+|Scalar type|Both input and output are of type float|
 |Expression|Two-dimensional, one contraction dimension, canonical contiguous storage|
-|Mapper|Both left and right inputs support `RawAccess`, inner dimension contiguous, RHS not pre-reordered |
-|Device|`DefaultDevice` or `ThreadPoolDevice`|
+|Mapper|Both left and right inputs support RawAccess, inner dimension contiguous, RHS not pre-reordered|
+|Device|DefaultDevice or ThreadPoolDevice|
 
 When the conditions are not met, it automatically falls back to Eigen's open-source packing and GEBP.
 
@@ -116,16 +116,16 @@ This interface accepts contiguous RowMajor NN matrix views. `addc=0` indicates o
 
 |Parameter|Type|Value Range|Unit|Description|
 |--|--|--|--|--|
-|a|float*|Non-null pointer|—|Data pointer of input matrix A, stored contiguously in row-major order with dimensions m×k.|
-|b|float*|Non-null pointer|—|Data pointer of input matrix B, stored contiguously in row-major order with dimensions k×n.|
-|c|float*|Non-null pointer|—|Data pointer of output matrix C, stored contiguously in row-major order with dimensions m×n.|
-|lda|long int|Not less than k|Elements|Row stride of matrix A, that is, the number of elements between the first elements of adjacent rows; A is contiguous when lda equals k.|
-|ldb|long int|Not less than n|Elements|Row stride of matrix B, that is, the number of elements between the first elements of adjacent rows; B is contiguous when ldb equals n.|
-|ldc|long int|Not less than n|Elements|Row stride of matrix C, that is, the number of elements between the first elements of adjacent rows; C is contiguous when ldc equals n.|
-|m|long int|Positive integer|Elements|Number of rows of matrix A and of matrix C.|
-|n|long int|Positive integer|Elements|Number of columns of matrix B and of matrix C.|
-|k|long int|Positive integer|Elements|Contraction dimension length, that is, the number of columns of matrix A and the number of rows of matrix B.|
-|addc|long int|0 or a non-zero integer|—|Whether to accumulate: 0 overwrites the output, and a non-zero value accumulates onto the existing output values.|
+|a|float*|Non-null pointer|—|Data pointer to input matrix A, stored contiguously in row-major order with dimensions m×k.|
+|b|float*|Non-null pointer|—|Data pointer to input matrix B, stored contiguously in row-major order with dimensions k×n.|
+|c|float*|Non-null pointer|—|Data pointer to output matrix C, stored contiguously in row-major order with dimensions m×n.|
+|lda|long int|Not less than `k`|Number of elements|Row stride of matrix A, that is, the number of elements between the first elements of adjacent rows; A is contiguous when `lda` equals `k`.|
+|ldb|long int|Not less than `n`|Number of elements|Row stride of matrix B, that is, the number of elements between the first elements of adjacent rows; B is contiguous when `ldb` equals `n`.|
+|ldc|long int|Not less than `n`|Number of elements|Row stride of matrix C, that is, the number of elements between the first elements of adjacent rows; C is contiguous when `ldc` equals `n`.|
+|m|long int|Positive integer|Number of elements|Number of rows of matrix A and of matrix C.|
+|n|long int|Positive integer|Number of elements|Number of columns of matrix B and of matrix C.|
+|k|long int|Positive integer|Number of elements|Contraction dimension length, that is, the number of columns of matrix A and the number of rows of matrix B.|
+|addc|long int|`0` or a non-zero integer|—|Whether to accumulate: `0` overwrites the output, and a non-zero value accumulates onto the existing output values.|
 
 ### kgemm_neon_fp32_nn_packed
 
@@ -142,17 +142,17 @@ static inline void kgemm_neon_fp32_nn_packed(
 
 |Parameter|Type|Value Range|Unit|Description|
 |--|--|--|--|--|
-|pa|float*|Non-null pointer|—|Data pointer of the packed matrix A, stored as consecutive 4-row K-major panels; the tail panel is zero-padded when fewer than 4 rows remain.|
-|pb|float*|Non-null pointer|—|Data pointer of the packed matrix B, stored as consecutive 16-column K-major panels; the tail panel is zero-padded when fewer than 16 columns remain.|
-|c|float*|Non-null pointer|—|Data pointer of output matrix C, stored contiguously in row-major order with dimensions m×n.|
-|ldc|long int|Not less than n|Elements|Row stride of matrix C, that is, the number of elements between the first elements of adjacent rows.|
-|m|long int|Positive integer|Elements|Number of rows of matrix A and of matrix C.|
-|n|long int|Positive integer|Elements|Number of columns of matrix B and of matrix C.|
-|k|long int|Positive integer|Elements|Contraction dimension length, that is, the number of columns of matrix A and the number of rows of matrix B.|
-|addc|long int|0 or a non-zero integer|—|Whether to accumulate: 0 overwrites the output, and a non-zero value accumulates onto the existing output values.|
+|pa|float*|Non-null pointer|—|Data pointer to packed matrix A, stored in 4-row K-major panel order, with zero padding when the tail block has fewer than 4 rows.|
+|pb|float*|Non-null pointer|—|Data pointer to packed matrix B, stored in 16-column K-major panel order, with zero padding when the tail block has fewer than 16 columns.|
+|c|float*|Non-null pointer|—|Data pointer to output matrix C, stored contiguously in row-major order with dimensions m×n.|
+|ldc|long int|Not less than `n`|Number of elements|Row stride of matrix C, that is, the number of elements between the first elements of adjacent rows.|
+|m|long int|Positive integer|Number of elements|Number of rows of matrix A and of matrix C.|
+|n|long int|Positive integer|Number of elements|Number of columns of matrix B and of matrix C.|
+|k|long int|Positive integer|Number of elements|Contraction dimension length, that is, the number of columns of matrix A and the number of rows of matrix B.|
+|addc|long int|`0` or a non-zero integer|—|Whether to accumulate: `0` overwrites the output, and a non-zero value accumulates onto the existing output values.|
 
 ## Change History
 
 | Version | Date | Description |
-| ---- | ---- | -- |
+| --- | --- | --- |
 | 01 | 2026-09-30 | This is the first official release. |
